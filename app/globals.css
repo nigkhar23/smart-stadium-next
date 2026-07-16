@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Self-contained system stacks — no external font fetch, no build-time network. */
+  --font-display: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-display);
+  background:
+    radial-gradient(1100px 620px at 78% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(900px 560px at 8% 0%, rgba(34, 211, 238, 0.1), transparent 55%),
+    linear-gradient(180deg, #0a0f16 0%, #0b1119 55%, #080c12 100%);
+  background-attachment: fixed;
+  color: #e8eef6;
+  min-height: 100vh;
+}
+
+/* WCAG 2.4.7 — a visible keyboard focus ring on every interactive element. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* WCAG 2.3.3 / 2.2.2 — honour reduced-motion: kill decorative animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
